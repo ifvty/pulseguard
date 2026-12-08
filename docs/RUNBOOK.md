@@ -20,9 +20,11 @@ Every alert tells you **which check failed**. Find that check below and follow t
 | PulseGuard logs | `journalctl -u pulseguard -n 100 --no-pager` |
 | PulseGuard config | `/etc/pulseguard/pulseguard.properties` |
 | OVHcloud control panel | OVHcloud Control Panel → Bare Metal Cloud → Virtual Private Servers → your VPS |
-| Primary on-call | _fill in: name, phone, Telegram_ |
-| Backup / escalation | _fill in_ |
-| Hosting provider support | Open a ticket from the OVHcloud Control Panel (Help & support) |
+| Who responds | The server owner, notified through the Telegram / Discord / Slack channel set up in PulseGuard |
+| Escalation: provider side | Host down, network or hardware problem → open a ticket with OVHcloud support from the Control Panel (Help & support) |
+| Escalation: application side | Cannot fix it within 30 minutes → bring in the owner of that application |
+
+> Personal contact details (phone numbers, private chat links) are deliberately **not** stored in this public repository. Keep them in your private notes or password manager.
 
 ## 2. Severity and response time
 
