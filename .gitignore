@@ -1,0 +1,8 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# real config contains secrets
+pulseguard.properties

@@ -1,0 +1,59 @@
+# ============================================================
+#  PulseGuard configuration
+#  Copy to pulseguard.properties (or /etc/pulseguard/pulseguard.properties) and edit.
+#  A value written as env:NAME is read from the environment variable NAME,
+#  e.g.  notify.telegram.token=env:PULSEGUARD_TG_TOKEN
+# ============================================================
+
+# Name shown in alerts (default: the machine's hostname)
+host.name=ovh-vps-1
+
+# How often to run all checks
+interval.seconds=60
+
+# --- Alert behaviour ---------------------------------------
+# A problem must fail this many cycles in a row before the first alert (avoids flapping noise)
+alert.failures.before=2
+# Re-send a reminder every N minutes while a problem is still open (0 = never)
+alert.reminder.minutes=60
+
+# --- Disk (percent used) -----------------------------------
+disk.paths=/
+disk.warn=80
+disk.critical=90
+
+# --- Memory (percent used, based on "available" memory) ----
+memory.enabled=true
+memory.warn=80
+memory.critical=90
+
+# --- CPU load (1-minute load average divided by number of cores) ---
+load.enabled=true
+load.warn=1.5
+load.critical=3.0
+
+# --- systemd services: must be "active" --------------------
+systemd.services=ssh,nginx,mysql
+
+# --- TCP ports: name@host:port, comma separated ------------
+tcp.checks=ssh@127.0.0.1:22,mysql@127.0.0.1:3306
+tcp.timeout.seconds=5
+
+# --- HTTP endpoints: name@url, comma separated (status < 400 = healthy) ---
+http.checks=website@https://example.com
+http.timeout.seconds=10
+http.slow.ms=3000
+
+# --- Notifications (configure at least one) ----------------
+# Telegram: create a bot with @BotFather, then send it a message and read your chat id
+notify.telegram.token=
+notify.telegram.chatId=
+# Discord: Channel settings -> Integrations -> Webhooks
+notify.discord.webhook=
+# Slack: incoming webhook URL
+notify.slack.webhook=
+
+# --- Dead man's switch (optional but recommended) ----------
+# PulseGuard cannot alert you if the whole VPS is down. Create a free check on a service such as
+# healthchecks.io, put its ping URL here, and let THEM alert you when the pings stop.
+heartbeat.url=

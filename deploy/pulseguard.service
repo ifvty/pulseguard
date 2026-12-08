@@ -1,0 +1,20 @@
+[Unit]
+Description=PulseGuard health monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pulseguard
+ExecStart=/usr/bin/java -Xmx64m -jar /opt/pulseguard/pulseguard.jar --config /etc/pulseguard/pulseguard.properties
+Restart=always
+RestartSec=10
+
+# Hardening: the monitor only needs to read system state and reach the network
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
